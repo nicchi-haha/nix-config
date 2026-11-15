@@ -5,7 +5,7 @@
     imports = [
       self.nixosModules.zsh
       self.nixosModules.hyprland
-      self.nixosModules.ly
+      self.nixosModules.gdm
       self.nixosModules.polkit-service
       self.nixosModules.nautilus
       self.nixosModules.virt-manager

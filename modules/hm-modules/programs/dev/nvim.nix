@@ -10,7 +10,8 @@
         blink-cmp
         conform-nvim
         auto-save-nvim
-        # vimtex
+        vimtex
+        typst-preview-nvim
       ];
 
       initLua =
@@ -26,6 +27,8 @@
             vim.opt.clipboard = "unnamedplus"
 
             vim.opt.number = true
+
+            vim.diagnostic.config({ virtual_text = false, virtual_lines = { current_line = true }, }) 
           '';
 
           lsp = ''
@@ -33,7 +36,9 @@
               'nixd',
               'html',
               'tailwindcss',
-              'texlab'
+              'texlab',
+              'tinymist',
+              'vtsls'
             })
           '';
 
@@ -50,7 +55,9 @@
               formatters_by_ft = {
                 html = { "prettier" },
                 nix = { "nixfmt" },
-                tex = { "latexindent" }
+                tex = { "latexindent" },
+                typst = { "typstyle" },
+                typescript = { "prettier" }
               },
             })
           '';
@@ -61,11 +68,19 @@
             })
           '';
 
-          #vimtex = ''
-          #  vim.g.vimtex_view_method = "zathura"
-          #'';
+          vimtex = ''
+            vim.g.vimtex_view_method = "zathura"
+          '';
 
-          keymap = ''
+          typst-preview = ''
+            require('typst-preview').setup({
+              dependencies_bin = {
+                tinymist = 'tinymist'
+              }
+            })
+          '';
+
+          keymap = lib.mkAfter ''
             vim.keymap.set("n", "<leader>cf", require("conform").format)
             vim.keymap.set("n", "<leader>n", "<cmd>ASToggle<CR>", {})
           '';
@@ -75,9 +90,10 @@
           lsp
           blink
           conform
-          #vimtex
           autosave
           keymap
+          typst-preview
+          vimtex
         ];
 
       extraPackages = with pkgs; [
@@ -85,11 +101,15 @@
         vscode-html-languageserver
         tailwindcss-language-server
         texlab
+        tinymist
+        typescript
+        vtsls
 
         # Formatters
         prettier
         nixfmt
         texlivePackages.latexindent
+        typstyle
       ];
     };
   };
