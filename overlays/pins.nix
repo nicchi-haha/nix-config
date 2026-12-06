@@ -11,9 +11,7 @@
     {
       nixpkgs.overlays = [
         (self: super: {
-          #reaper = pkgs-stable.reaper;
-          #yabridge = pkgs-stable.yabridge;
-          #anki = pkgs-stable.anki;
+          discord = pkgs-stable.discord;
         })
       ];
     }

@@ -10,6 +10,7 @@
       self.nixosModules.nautilus
       self.nixosModules.virt-manager
       self.nixosModules.dnscrypt
+      self.nixosModules.stylix-yuki
 
       # compatibility
       self.nixosModules.appimage-compat

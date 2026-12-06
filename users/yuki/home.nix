@@ -28,9 +28,9 @@
         # Desktop
         self.homeModules.hyprland
         self.homeModules.noctalia
-        self.homeModules.theme
         self.homeModules.polkit-agent
         self.homeModules.kitty
+        self.homeModules.stylix-yuki
 
         self.homeModules.common
         self.homeModules.multimedia
@@ -51,7 +51,7 @@
 
       home.file.".config/noctalia".source = "${dotfiles}/config/noctalia";
       home.file.".config/hypr".source = "${dotfiles}/config/hypr";
-      home.file.".config/kdeglobals".source = "${dotfiles}/config/kdeglobals";
+      #home.file.".config/kdeglobals".source = "${dotfiles}/config/kdeglobals";
       home.file.".config/autostart/nm-applet.desktop".source =
         "${dotfiles}/config/autostart/nm-applet.desktop";
     };

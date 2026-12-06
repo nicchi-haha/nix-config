@@ -35,6 +35,7 @@
             vim.lsp.enable({
               'nixd',
               'html',
+              'cssls',
               'tailwindcss',
               'texlab',
               'tinymist',
@@ -57,7 +58,10 @@
                 nix = { "nixfmt" },
                 tex = { "latexindent" },
                 typst = { "typstyle" },
-                typescript = { "prettier" }
+                typescript = { "prettier" },
+                json = { "prettier" },
+                javascript = { "prettier" },
+                javascriptreact = { "prettier" }
               },
             })
           '';
@@ -99,6 +103,7 @@
       extraPackages = with pkgs; [
         nixd
         vscode-html-languageserver
+        vscode-css-languageserver
         tailwindcss-language-server
         texlab
         tinymist

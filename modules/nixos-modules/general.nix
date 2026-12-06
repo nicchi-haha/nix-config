@@ -3,6 +3,7 @@
     imports = [
       self.nixosModules.nix
       self.nixosModules.fonts
+      self.nixosModules.oom-mitigations
     ];
 
     # Enable SysRq

@@ -1,5 +1,9 @@
 {
   flake.homeModules.theme = { pkgs, ... }: {
+    home.packages = with pkgs; [
+      darkly
+    ];
+
     # Set GTK theme
     gtk = {
       enable = true;
@@ -21,15 +25,11 @@
       };
     };
 
-    # Set Qt theme (not really)
+    # Set Qt theme (Darkly)
     qt = {
       enable = true;
       platformTheme.name = "qtct";
     };
-
-    home.packages = with pkgs; [
-      kdePackages.qtstyleplugin-kvantum
-    ];
 
     # Set cursor theme
     home.pointerCursor = {
