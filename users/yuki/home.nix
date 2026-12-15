@@ -47,6 +47,9 @@
         self.homeModules.office
         self.homeModules.sonora
         self.homeModules.fcitx5
+
+        # Games
+        self.homeModules.prismlauncher
       ];
 
       home.file.".config/noctalia".source = "${dotfiles}/config/noctalia";
@@ -54,5 +57,7 @@
       #home.file.".config/kdeglobals".source = "${dotfiles}/config/kdeglobals";
       home.file.".config/autostart/nm-applet.desktop".source =
         "${dotfiles}/config/autostart/nm-applet.desktop";
+      
+      programs.firefox.policies = import "${dotfiles}/_ff-policies.nix";
     };
 }

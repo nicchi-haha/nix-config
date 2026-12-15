@@ -11,7 +11,6 @@
     {
       nixpkgs.overlays = [
         (self: super: {
-          discord = pkgs-stable.discord;
         })
       ];
     }

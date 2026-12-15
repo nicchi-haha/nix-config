@@ -17,8 +17,9 @@
       };
       autoEnable = false;
 
+      fonts.packages = with pkgs; [ noto-fonts noto-fonts-cjk-sans vista-fonts ];
+      fonts.sansSerif.name = "Noto Sans";
       fonts.monospace.name = "Consolas";
-      fonts.monospace.package = pkgs.vista-fonts;
       fonts.sizes.terminal = 11;
       fonts.sizes.applications = 11;
       fonts.sizes.desktop = 10;
@@ -37,7 +38,7 @@
         qt.enable = true;
 
         kde = {
-          enable = false;
+          enable = true;
           applicationStyle = "darkly";
           decorationTheme = "Darkly";
           decorations = "org.kde.darkly";

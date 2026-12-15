@@ -3,6 +3,9 @@
     fonts.packages = with pkgs; [
       vista-fonts
       corefonts
+
+      noto-fonts
+      noto-fonts-cjk-sans
     ];
 
     fonts.fontDir.enable = true;
