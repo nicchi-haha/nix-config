@@ -19,6 +19,11 @@
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
 
     sonora.url = "github:sonorahq/sonora/stable";
+
+    silentSDDM = {
+      url = "github:uiriansan/SilentSDDM";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

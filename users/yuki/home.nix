@@ -57,7 +57,7 @@
       #home.file.".config/kdeglobals".source = "${dotfiles}/config/kdeglobals";
       home.file.".config/autostart/nm-applet.desktop".source =
         "${dotfiles}/config/autostart/nm-applet.desktop";
-      
+
       programs.firefox.policies = import "${dotfiles}/_ff-policies.nix";
     };
 }

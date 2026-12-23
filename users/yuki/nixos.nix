@@ -5,7 +5,7 @@
     imports = [
       self.nixosModules.zsh
       self.nixosModules.hyprland
-      self.nixosModules.gdm
+      self.nixosModules.silentSDDM
       self.nixosModules.polkit-service
       self.nixosModules.nautilus
       self.nixosModules.virt-manager
@@ -18,6 +18,9 @@
       # Tweaks
       self.nixosModules.pro-audio
       self.nixosModules.gaming
+
+      # Services
+      self.nixosModules.syncthing
 
       # Overlays
       self.nixosModules.pins

@@ -4,6 +4,7 @@
       git
       vscodium-fhs
       devenv
+      gnumake
     ];
   };
 }

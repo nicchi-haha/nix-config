@@ -43,4 +43,6 @@
     BaselineExceptions = false;
     ConvenienceExceptions = false;
   };
+
+  Preferences = import ./_ff-prefs.nix; 
 }

@@ -3,11 +3,17 @@
 { inputs, self, ... }:
 
 {
-  flake.nixosConfigurations.snowflake = inputs.nixpkgs.lib.nixosSystem {
-    modules = [
-      self.nixosModules.host-snowflake
-    ];
-  };
+  flake.nixosConfigurations.snowflake =
+    let
+      username = "yuki";
+      specialArgs = { inherit username; };
+    in
+    inputs.nixpkgs.lib.nixosSystem {
+      inherit specialArgs;
+      modules = [
+        self.nixosModules.host-snowflake
+      ];
+    };
 
   flake.nixosModules.host-snowflake = {
     imports = [
