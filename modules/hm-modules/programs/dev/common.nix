@@ -3,7 +3,7 @@
     home.packages = with pkgs; [
       git
       vscodium-fhs
-      devenv
+      #devenv
       gnumake
     ];
   };

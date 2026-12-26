@@ -15,7 +15,7 @@
   };
 
   flake.homeModules.yuki =
-    { config, ... }:
+    { config, pkgs, ... }:
     let
       dotfiles = config.lib.file.mkOutOfStoreSymlink ./dots;
     in
@@ -39,13 +39,11 @@
         self.homeModules.nvim
         self.homeModules.zsh
         self.homeModules.starship
-        self.homeModules.study
         self.homeModules.pro-audio-common
         self.homeModules.yabridge
 
         self.homeModules.latex
         self.homeModules.office
-        self.homeModules.sonora
         self.homeModules.fcitx5
 
         # Games
@@ -59,5 +57,11 @@
         "${dotfiles}/config/autostart/nm-applet.desktop";
 
       programs.firefox.policies = import "${dotfiles}/_ff-policies.nix";
+
+      home.packages = with pkgs; [
+        osu-lazer-bin
+        sonora
+        # anki
+      ];
     };
 }

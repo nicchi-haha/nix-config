@@ -23,7 +23,6 @@
       self.nixosModules.kernel
       self.nixosModules.laptop-services
       self.nixosModules.limine
-      self.nixosModules.cache
 
       self.nixosModules.general
       self.nixosModules.nm-extra
